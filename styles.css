@@ -56,7 +56,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .main-content { min-width: 0; flex: 1; }
 .topbar { height: 70px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.82); display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 4vw, 58px); }
-.breadcrumb { display: flex; align-items: center; gap: 10px; color: #9aa3b0; font-size: 12px; }
+.breadcrumb { display: flex; align-items: center; gap: 10px; color: #475467; font-size: 12px; }
 .crumb-separator { color: #c5cbd3; }
 .breadcrumb strong { color: #475467; font-weight: 600; }
 .topbar-actions { display: flex; align-items: center; gap: 16px; }
@@ -82,7 +82,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 h1, h2, p { margin-top: 0; }
 h1 { margin-bottom: 7px; font: 700 clamp(25px, 2.4vw, 31px)/1.2 "Manrope", sans-serif; letter-spacing: -1.05px; }
 .heading-period { color: #3ab58a; }
-.page-subtitle { margin: 0; color: #85909f; font-size: 13px; }
+.page-subtitle { margin: 0; color: #344054; font-size: 14px; }
 .heading-search { width: min(300px, 31%); height: 39px; display: flex; align-items: center; gap: 9px; border: 1px solid #e6eaf0; border-radius: 5px; padding: 0 10px; background: white; color: #9ba4b1; }
 .heading-search svg { width: 16px; height: 16px; }
 .heading-search input { width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 13px; }
@@ -121,8 +121,8 @@ h1 { margin-bottom: 7px; font: 700 clamp(25px, 2.4vw, 31px)/1.2 "Manrope", sans-
 .feed-header { margin-bottom: 17px; }
 .title-with-live { display: flex; align-items: center; gap: 11px; }
 .section-header h2, .card-heading h2, .market-title h2 { margin: 0; font: 700 16px "Manrope", sans-serif; letter-spacing: -.35px; }
-.section-header p, .card-heading p { margin: 5px 0 0; color: #5f6b7b; font-size: 13px; }
-.section-header p.live-source-status { margin-top: 5px; color: #5f6b7b; font-size: 11px; line-height: 1.5; }
+.section-header p, .card-heading p { margin: 5px 0 0; color: #344054; font-size: 14px; }
+.section-header p.live-source-status { margin-top: 5px; color: #475467; font-size: 12px; line-height: 1.5; }
 .live-pill { display: inline-flex; align-items: center; gap: 5px; color: #217b5d; font: 10px "DM Mono", monospace; letter-spacing: .35px; }
 .live-pill span { background: #39bf8b; }
 .text-button { border: 0; padding: 6px 0 6px 8px; background: none; color: #4d658a; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
@@ -144,18 +144,18 @@ h1 { margin-bottom: 7px; font: 700 clamp(25px, 2.4vw, 31px)/1.2 "Manrope", sans-
 .signal-icon.mention { color: #9271c8; background: #f2eff9; }
 .signal-icon.family { color: #bf8954; background: #fcf4e9; }
 .signal-body { min-width: 0; flex: 1; }
-.signal-meta { display: flex; align-items: center; gap: 7px; margin: 1px 0 6px; color: #667085; font: 11px "DM Mono", monospace; letter-spacing: .2px; text-transform: uppercase; }
+.signal-meta { display: flex; align-items: center; gap: 7px; margin: 1px 0 6px; color: #475467; font: 12px "DM Mono", monospace; letter-spacing: .2px; text-transform: uppercase; }
 .signal-category { color: #66778d; font-weight: 500; }
 .meta-separator { color: #ccd1d9; }
-.signal-title { margin: 0 0 6px; color: #253147; font: 600 15px/1.5 "DM Sans", sans-serif; }
+.signal-title { margin: 0 0 6px; color: #1f2937; font: 600 16px/1.5 "DM Sans", sans-serif; }
 .signal-title strong { font-weight: 700; }
-.signal-summary { margin: 0; color: #5f6b7b; font-size: 13px; line-height: 1.6; }
+.signal-summary { margin: 0; color: #344054; font-size: 14px; line-height: 1.6; }
 .signal-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
 .signal-tag { padding: 4px 6px; border-radius: 3px; background: #f5f7f9; color: #596577; font: 10px "DM Mono", monospace; }
 .signal-tag.disclosure { color: #4b76bf; background: #eff4fc; }
 .signal-tag.source { color: #596577; background: #f6f7f8; font: 10px "DM Sans", sans-serif; }
 .signal-arrow { align-self: center; color: #aab2bd; font-size: 17px; }
-.signal-time { position: absolute; right: 17px; top: 17px; color: #667085; font: 10px "DM Mono", monospace; }
+.signal-time { position: absolute; right: 17px; top: 17px; color: #475467; font: 12px "DM Mono", monospace; }
 .signal-card.has-time .signal-meta { padding-right: 60px; }
 .empty-state { padding: 40px 18px; text-align: center; color: #8793a1; font-size: 12px; }
 .empty-state strong { display: block; margin-bottom: 6px; color: #344158; font: 600 13px "Manrope", sans-serif; }
@@ -168,7 +168,7 @@ h1 { margin-bottom: 7px; font: 700 clamp(25px, 2.4vw, 31px)/1.2 "Manrope", sans-
 .watchlist-card { padding: 16px 16px 0; }
 .card-heading { display: flex; align-items: start; justify-content: space-between; }
 .card-heading h2, .market-title h2 { font-size: 13px; }
-.card-heading p { font-size: 12px; }
+.card-heading p { font-size: 14px; }
 .more-button { border: 0; background: none; color: #9aa4b1; font-size: 20px; line-height: 14px; letter-spacing: 1px; cursor: pointer; }
 .people-list { margin-top: 10px; }
 .person-row { width: 100%; display: flex; align-items: center; gap: 9px; border: 0; border-bottom: 1px solid #f0f2f5; padding: 10px 0; background: transparent; text-align: left; cursor: pointer; }
@@ -315,17 +315,17 @@ h1 { margin-bottom: 7px; font: 700 clamp(25px, 2.4vw, 31px)/1.2 "Manrope", sans-
   .alert-rule-preview { left: 12px; right: auto; font-size: 9px; }
   .signal-layout { gap: 20px; }
   .section-header h2 { font-size: 15px; }
-  .section-header p { font-size: 12px; }
+  .section-header p { font-size: 14px; }
   .text-button { font-size: 11px; }
   .filter-row { margin-bottom: 11px; }
   .filter-chip { min-height: 34px; padding: 0 9px; font-size: 11px; }
   .signal-card { gap: 10px; padding: 14px 12px; }
   .signal-icon { width: 30px; height: 30px; flex-basis: 30px; }
   .signal-icon svg { width: 16px; height: 16px; }
-  .signal-title { font-size: 14px; padding-right: 0; }
-  .signal-summary { font-size: 12px; }
-  .signal-meta { font-size: 10px; gap: 5px; }
-  .signal-time { top: 14px; right: 12px; font-size: 9px; }
+  .signal-title { font-size: 16px; padding-right: 0; }
+  .signal-summary { font-size: 14px; }
+  .signal-meta { font-size: 12px; gap: 5px; }
+  .signal-time { top: 14px; right: 12px; font-size: 12px; }
   .signal-card.has-time .signal-meta { padding-right: 47px; }
   .signal-arrow { display: none; }
   .right-column { grid-template-columns: 1fr; gap: 11px; }
