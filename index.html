@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101829" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Signal Desk" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="push-api-base" content="" />
+    <meta
+      name="description"
+      content="A dashboard for live official US updates and public political market context."
+    />
+    <title>Signal Desk — Political markets tracker</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="Signal Desk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M4 23.5h5.3l4.1-9 4.5 13 4.5-18 3.2 14H28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-name">signal<span>desk</span></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav">
+          <button class="nav-link active" data-view="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button class="nav-link" data-view="activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-6 4.1 12 2.2-6H20"/></svg>
+            <span>Live activity</span>
+            <span class="nav-count">8</span>
+          </button>
+          <button class="nav-link" data-view="watchlists">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/><path d="M4.5 12h4l1.5-3 2.5 6 1.5-3h5.5"/></svg>
+            <span>Watchlists</span>
+          </button>
+          <button class="nav-link" data-view="alerts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            <span>Alerts</span>
+            <span class="nav-dot" aria-label="New alert"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="source-card">
+            <span class="source-card-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7v5.5c0 4.7 3.6 7.7 8.5 9.5 4.9-1.8 8.5-4.8 8.5-9.5V7L12 3Z"/><path d="m8.5 12 2.3 2.3 4.8-4.8"/></svg>
+            </span>
+            <strong>Built for context</strong>
+            <p>Every signal should lead back to its source.</p>
+            <a href="#methodology" data-open-methodology>Our methodology <span aria-hidden="true">↗</span></a>
+          </div>
+          <button class="profile-button" id="profile-button">
+            <span class="avatar">JD</span>
+            <span class="profile-copy"><strong>Rupesh Davis</strong><small>Personal workspace</small></span>
+            <svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong id="current-section">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="demo-badge"><span></span> DEMO MODE</span>
+            <button class="button install-app-button" id="install-app-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>
+              <span>Install app</span>
+            </button>
+            <button class="icon-button mobile-search-button" aria-label="Search" id="mobile-search-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            </button>
+            <button class="icon-button notification-button" aria-label="Enable push notifications" id="notification-button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+              <span class="notification-indicator"></span>
+            </button>
+            <button class="button button-primary header-cta" data-open-alert>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Create alert</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> <span id="current-date"></span></div>
+              <h1>Good afternoon, Rupesh<span class="heading-period">.</span></h1>
+              <p class="page-subtitle">A clearer view of political signals moving public markets.</p>
+            </div>
+            <div class="heading-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="search-input" type="search" placeholder="Search people, companies..." aria-label="Search people and companies" />
+              <kbd>⌘ K</kbd>
+            </div>
+          </section>
+
+          <section class="stat-grid" aria-label="Activity summary">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-6 4.1 12 2.2-6H20"/></svg></span><span class="stat-period">LAST 24 HOURS</span></div>
+              <div class="stat-value">08 <span class="stat-change positive"><span>↗</span> 2 new</span></div>
+              <div class="stat-label">Signals detected</div>
+              <div class="stat-sparkline green" aria-hidden="true"><svg viewBox="0 0 180 32" preserveAspectRatio="none"><path d="M0 25 14 22 28 24 42 13 56 18 70 11 84 15 98 7 112 13 126 5 140 11 154 4 168 8 180 2"/></svg></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l4-4 3 2 5-7"/></svg></span><span class="stat-period">THIS WEEK</span></div>
+              <div class="stat-value">12 <span class="stat-change neutral">across 6 people</span></div>
+              <div class="stat-label">Trade disclosures</div>
+              <div class="stat-sparkline blue-line" aria-hidden="true"><svg viewBox="0 0 180 32" preserveAspectRatio="none"><path d="M0 26 14 19 28 22 42 16 56 21 70 8 84 15 98 11 112 17 126 6 140 10 154 4 168 9 180 2"/></svg></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m6-13c0-1.7-1.8-3-4-3h-4C7.8 5 6 6.3 6 8s1.8 3 4 3h4c2.2 0 4 1.3 4 3s-1.8 3-4 3h-4c-2.2 0-4-1.3-4-3"/></svg></span><span class="stat-period">TRACKING</span></div>
+              <div class="stat-value">24 <span class="stat-change neutral">+3 this month</span></div>
+              <div class="stat-label">Companies watched</div>
+              <div class="ticker-row"><span>NVDA</span><span>TSLA</span><span>AMZN</span><span>+21</span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><span class="stat-period">YOUR RULES</span></div>
+              <div class="stat-value">04 <span class="stat-change neutral">all active</span></div>
+              <div class="stat-label">Alert rules</div>
+              <div class="alert-rule-preview"><span class="rule-dot"></span> Trade filings <span class="rule-divider"></span><span class="rule-dot purple-dot"></span> Company mentions</div>
+            </article>
+          </section>
+
+          <section class="signal-layout">
+            <div class="feed-column">
+              <div class="section-header feed-header">
+                <div>
+                  <div class="title-with-live"><h2>Latest signals</h2><span class="live-pill"><span></span> LIVE FEED</span></div>
+                  <p>Stay close to what’s moving.</p>
+                  <p class="live-source-status" id="live-source-status" aria-live="polite">Checking live sources…</p>
+                </div>
+                <button class="text-button" id="view-all-button">View all activity <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="filter-row" role="tablist" aria-label="Filter signals">
+                <button class="filter-chip selected" data-filter="all" role="tab" aria-selected="true">All signals <span>8</span></button>
+                <button class="filter-chip" data-filter="trades" role="tab" aria-selected="false">Trade disclosures</button>
+                <button class="filter-chip" data-filter="mentions" role="tab" aria-selected="false">Company mentions</button>
+                <button class="filter-chip" data-filter="people" role="tab" aria-selected="false">People</button>
+              </div>
+
+              <div class="signal-list" id="signal-list" aria-live="polite"></div>
+              <button class="load-more-button" id="load-more-button">Load more signals <span aria-hidden="true">↓</span></button>
+            </div>
+
+            <aside class="right-column">
+              <article class="watchlist-card">
+                <div class="card-heading">
+                  <div><h2>People you follow</h2><p>Signals from your watchlist</p></div>
+                  <button class="more-button" aria-label="Watchlist options" id="watchlist-more">···</button>
+                </div>
+                <div class="people-list">
+                  <button class="person-row" data-person="Donald Trump">
+                    <span class="person-avatar avatar-trump">DT</span>
+                    <span class="person-info"><strong>Donald Trump</strong><small>President · 4 signals</small></span>
+                    <span class="person-signal-dot"></span>
+                  </button>
+                  <button class="person-row" data-person="Jared Kushner">
+                    <span class="person-avatar avatar-jared">JK</span>
+                    <span class="person-info"><strong>Jared Kushner</strong><small>Family · 2 signals</small></span>
+                    <span class="person-signal-dot muted-dot"></span>
+                  </button>
+                  <button class="person-row" data-person="Ivanka Trump">
+                    <span class="person-avatar avatar-ivanka">IT</span>
+                    <span class="person-info"><strong>Ivanka Trump</strong><small>Family · 1 signal</small></span>
+                    <span class="person-signal-dot muted-dot"></span>
+                  </button>
+                  <button class="person-row" data-person="Nancy Pelosi">
+                    <span class="person-avatar avatar-nancy">NP</span>
+                    <span class="person-info"><strong>Nancy Pelosi</strong><small>Congress · 3 signals</small></span>
+                    <span class="person-signal-dot"></span>
+                  </button>
+                </div>
+                <button class="manage-link" data-view="watchlists">Manage watchlist <span aria-hidden="true">→</span></button>
+              </article>
+
+              <article class="market-card">
+                <div class="market-card-head"><span class="market-label">NEWS &amp; ANALYSIS</span><span class="market-live"><i></i> SIGNALS</span></div>
+                <div class="market-title"><h2>Companies in focus</h2><span id="focus-company-count">0</span></div>
+                <div class="company-table-scroll" tabindex="0" aria-label="Scrollable companies in news and analysis">
+                  <table class="company-table">
+                    <thead><tr><th scope="col">COMPANY</th><th scope="col">SIGNALS</th><th scope="col">LATEST</th></tr></thead>
+                    <tbody id="company-table-body"></tbody>
+                  </table>
+                </div>
+                <p class="market-disclaimer">Only companies linked to news or analysis signals are shown.</p>
+              </article>
+
+              <article class="source-note" id="methodology">
+                <span class="source-note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7v5.5c0 4.7 3.6 7.7 8.5 9.5 4.9-1.8 8.5-4.8 8.5-9.5V7L12 3Z"/><path d="m8.5 12 2.3 2.3 4.8-4.8"/></svg></span>
+                <div><strong>Context matters.</strong><p>A disclosure is not a trade date. Every signal needs a source, a filing date, and an explanation.</p></div>
+              </article>
+            </aside>
+          </section>
+          <footer class="page-footer"><span>Signal Desk <span class="footer-dot">·</span> Independent tracking, transparent sources</span><span>Not investment advice <span class="footer-dot">·</span> Sample data shown</span></footer>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-link active" data-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Home</span></button>
+      <button class="mobile-nav-link" data-view="activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-6 4.1 12 2.2-6H20"/></svg><span>Activity</span></button>
+      <button class="mobile-nav-link" data-view="watchlists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/></svg><span>Watchlist</span></button>
+      <button class="mobile-nav-link" data-view="alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span>Alerts</span></button>
+      <button class="mobile-nav-link install-mobile-link" id="install-app-mobile" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg><span>Install</span></button>
+    </nav>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <dialog class="app-dialog" id="alert-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div class="dialog-kicker"><span class="dialog-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span> PERSONALIZE YOUR SIGNALS</div>
+      <h2>Create an alert</h2>
+      <p class="dialog-description">Choose what you want to hear about. You can update these rules anytime.</p>
+      <form id="alert-form">
+        <label class="field-label" for="alert-name">Alert name</label>
+        <input class="text-field" id="alert-name" name="name" placeholder="e.g. Semiconductor mentions" required maxlength="48" />
+        <label class="field-label">Signal types</label>
+        <div class="checkbox-stack">
+          <label class="check-option"><input type="checkbox" name="types" value="trades" checked /><span class="custom-check"></span><span><b>Trade disclosures</b><small>Newly reported stock transactions</small></span></label>
+          <label class="check-option"><input type="checkbox" name="types" value="mentions" checked /><span class="custom-check"></span><span><b>Company mentions</b><small>Public-company references in news</small></span></label>
+          <label class="check-option"><input type="checkbox" name="types" value="people" /><span class="custom-check"></span><span><b>People to follow</b><small>Updates from your selected watchlist</small></span></label>
+          <label class="check-option"><input type="checkbox" name="types" value="analysis" /><span class="custom-check"></span><span><b>Company analysis</b><small>Updates from connected company analysis feeds</small></span></label>
+        </div>
+        <label class="field-label" for="alert-delivery">Delivery</label>
+        <select class="text-field select-field" id="alert-delivery" name="delivery"><option value="in-app">In-app only</option><option value="push">Mobile push notification</option></select>
+        <button class="button button-primary dialog-submit" type="submit">Save alert rule <span aria-hidden="true">→</span></button>
+      </form>
+      <button class="disable-notifications-button" id="disable-notifications-button" type="button" hidden>Turn off push notifications on this device</button>
+    </dialog>
+
+    <dialog class="app-dialog detail-dialog" id="detail-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog class="app-dialog install-dialog" id="install-help-dialog">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div class="dialog-kicker"><span class="dialog-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg></span> SIGNAL DESK ON YOUR PHONE</div>
+      <h2 id="install-help-title">Install Signal Desk</h2>
+      <p class="dialog-description" id="install-help-description"></p>
+      <ol class="install-steps" id="install-help-steps"></ol>
+      <p class="install-secure-note">For installation, open this app from its secure HTTPS website. A local network address using plain HTTP cannot be installed as a PWA.</p>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
