@@ -1,4 +1,5 @@
 import base64
+import binascii
 import hashlib
 import hmac
 import json
@@ -24,7 +25,7 @@ from requests.exceptions import RequestException
 
 ROOT = Path(__file__).resolve().parent
 DATABASE_PATH = Path(os.environ.get("PUSH_DATABASE", ROOT / "signal-desk-push.sqlite3"))
-PRIVATE_KEY_PATH = Path(os.environ.get("VAPID_PRIVATE_KEY", ROOT / "private_key.pem"))
+VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "").replace("\\n", "\n").strip()
 VAPID_SUBJECT = os.environ.get("VAPID_SUBJECT", "").strip()
 SIGNAL_INGEST_TOKEN = os.environ.get("SIGNAL_INGEST_TOKEN", "").strip()
 PUSH_ALLOWED_ORIGINS = tuple(
@@ -81,25 +82,29 @@ class ApiError(Exception):
         self.status = status
 
 
-def get_vapid_configuration():
-    if not PRIVATE_KEY_PATH.is_file():
+def load_vapid_private_key():
+    if not VAPID_PRIVATE_KEY:
         raise ApiError(
-            "Push is not configured. Generate VAPID keys and set VAPID_PRIVATE_KEY.",
+            "Push is not configured. Set VAPID_PRIVATE_KEY to the PEM-encoded private key.",
             status=503,
         )
+    try:
+        return Vapid.from_pem(VAPID_PRIVATE_KEY.encode("utf-8"))
+    except (binascii.Error, TypeError, ValueError, VapidException) as error:
+        raise ApiError("The VAPID private key is invalid.", status=503) from error
+
+
+def get_vapid_configuration():
     if not VAPID_SUBJECT.startswith(("mailto:", "https://")):
         raise ApiError(
             "Push is not configured. Set VAPID_SUBJECT to a mailto: contact or HTTPS URL.",
             status=503,
         )
-    try:
-        vapid = Vapid.from_file(str(PRIVATE_KEY_PATH))
-        public_key = vapid.public_key.public_bytes(
-            encoding=Encoding.X962,
-            format=PublicFormat.UncompressedPoint,
-        )
-    except (OSError, ValueError, VapidException) as error:
-        raise ApiError("The VAPID private key could not be loaded.", status=503) from error
+    vapid = load_vapid_private_key()
+    public_key = vapid.public_key.public_bytes(
+        encoding=Encoding.X962,
+        format=PublicFormat.UncompressedPoint,
+    )
     return {
         "publicKey": base64.urlsafe_b64encode(public_key).decode("ascii").rstrip("="),
         "subject": VAPID_SUBJECT,
@@ -549,6 +554,17 @@ def deliver_to_subscriptions(signal, path=DATABASE_PATH, sender=webpush):
         rows = connection.execute(
             "SELECT id, endpoint, subscription_json, signal_types FROM push_subscriptions"
         ).fetchall()
+    selected_rows = [
+        row for row in rows
+        if signal["type"] in json.loads(row[3])
+    ]
+    if not selected_rows:
+        return {"delivered": 0, "failed": 0}
+    try:
+        vapid_private_key = load_vapid_private_key()
+    except ApiError as error:
+        logging.error("Push delivery is not configured: %s", error)
+        return {"delivered": 0, "failed": len(selected_rows)}
     delivered = 0
     failed = 0
     expired_ids = []
@@ -558,14 +574,12 @@ def deliver_to_subscriptions(signal, path=DATABASE_PATH, sender=webpush):
         "url": signal["url"],
         "type": signal["type"],
     })
-    for subscription_id, endpoint, subscription_json, signal_types_json in rows:
-        if signal["type"] not in json.loads(signal_types_json):
-            continue
+    for subscription_id, endpoint, subscription_json, _ in selected_rows:
         try:
             sender(
                 subscription_info=json.loads(subscription_json),
                 data=message,
-                vapid_private_key=str(PRIVATE_KEY_PATH),
+                vapid_private_key=vapid_private_key,
                 vapid_claims={"sub": VAPID_SUBJECT},
                 ttl=60 * 60,
                 timeout=10,
@@ -601,6 +615,7 @@ def send_test_push(test_token, path=DATABASE_PATH, sender=webpush):
         subscription_id, endpoint, subscription_json, last_test_at = row
         if now - last_test_at < 30:
             raise ApiError("Please wait a few seconds before sending another test notification.", status=429)
+        vapid_private_key = load_vapid_private_key()
         connection.execute("UPDATE push_subscriptions SET last_test_at = ? WHERE id = ?", (now, subscription_id))
     try:
         sender(
@@ -611,7 +626,7 @@ def send_test_push(test_token, path=DATABASE_PATH, sender=webpush):
                 "url": "/",
                 "type": "test",
             }),
-            vapid_private_key=str(PRIVATE_KEY_PATH),
+            vapid_private_key=vapid_private_key,
             vapid_claims={"sub": VAPID_SUBJECT},
             ttl=60,
             timeout=10,
