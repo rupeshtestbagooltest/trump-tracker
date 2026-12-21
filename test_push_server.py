@@ -80,9 +80,11 @@ class PushServerTests(unittest.TestCase):
             path=self.database,
         )
         sent = []
+        sent_vapid_keys = []
 
         def fake_sender(**kwargs):
             sent.append(json.loads(kwargs["data"]))
+            sent_vapid_keys.append(kwargs["vapid_private_key"])
 
         result = push_server.deliver_to_subscriptions(
             {"type": "trades", "title": "Trade", "body": "Details", "url": "/"},
@@ -92,13 +94,17 @@ class PushServerTests(unittest.TestCase):
         self.assertEqual(result, {"delivered": 0, "failed": 0})
         self.assertEqual(sent, [])
 
-        result = push_server.deliver_to_subscriptions(
-            {"type": "mentions", "title": "Mention", "body": "Details", "url": "/"},
-            path=self.database,
-            sender=fake_sender,
-        )
+        vapid = Vapid()
+        vapid.generate_keys()
+        with patch.object(push_server, "VAPID_PRIVATE_KEY", vapid.private_pem().decode("ascii")):
+            result = push_server.deliver_to_subscriptions(
+                {"type": "mentions", "title": "Mention", "body": "Details", "url": "/"},
+                path=self.database,
+                sender=fake_sender,
+            )
         self.assertEqual(result, {"delivered": 1, "failed": 0})
         self.assertEqual(sent[0]["type"], "mentions")
+        self.assertIsInstance(sent_vapid_keys[0], Vapid)
 
     def test_test_push_requires_registered_device_token(self):
         with self.assertRaises(push_server.ApiError) as raised:
@@ -206,18 +212,34 @@ class PushServerTests(unittest.TestCase):
         self.assertEqual(signal["source"], "Example News")
 
     def test_vapid_configuration_exposes_only_derived_public_key(self):
-        private_key = Path(self.temp_dir.name) / "private.pem"
         vapid = Vapid()
         vapid.generate_keys()
-        vapid.save_key(str(private_key))
         with (
-            patch.object(push_server, "PRIVATE_KEY_PATH", private_key),
+            patch.object(push_server, "VAPID_PRIVATE_KEY", vapid.private_pem().decode("ascii")),
             patch.object(push_server, "VAPID_SUBJECT", "mailto:push@example.com"),
         ):
             config = push_server.get_vapid_configuration()
         self.assertIn("publicKey", config)
         self.assertNotIn("private", json.dumps(config).lower())
         self.assertEqual(config["subject"], "mailto:push@example.com")
+
+    def test_vapid_configuration_requires_a_private_key_value(self):
+        with (
+            patch.object(push_server, "VAPID_PRIVATE_KEY", ""),
+            patch.object(push_server, "VAPID_SUBJECT", "mailto:push@example.com"),
+        ):
+            with self.assertRaises(push_server.ApiError) as raised:
+                push_server.get_vapid_configuration()
+        self.assertEqual(raised.exception.status, 503)
+
+    def test_vapid_configuration_requires_a_valid_private_key_value(self):
+        with (
+            patch.object(push_server, "VAPID_PRIVATE_KEY", "not a PEM key"),
+            patch.object(push_server, "VAPID_SUBJECT", "mailto:push@example.com"),
+        ):
+            with self.assertRaises(push_server.ApiError) as raised:
+                push_server.get_vapid_configuration()
+        self.assertEqual(raised.exception.status, 503)
 
 
 if __name__ == "__main__":

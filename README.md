@@ -12,16 +12,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Generate VAPID keys only if `private_key.pem` and `public_key.pem` do not already exist. Never regenerate a key after devices have subscribed. Keep `private_key.pem` secret; the `.gitignore` excludes VAPID keys and the subscription database. For same-origin local testing, set the notification contact and a private signal-ingest token, then run the app and push server:
+Set `VAPID_PRIVATE_KEY` to the PEM-formatted private key value in your local environment. Never regenerate a key after devices have subscribed. The server derives the public key from the private key and exposes only the public key to the browser.
 
 ```sh
-vapid --gen
-```
-
-Run that command only when the VAPID key files are missing.
-
-```sh
-export VAPID_PRIVATE_KEY="$PWD/private_key.pem"
 export VAPID_SUBJECT="mailto:you@example.com"
 export SIGNAL_INGEST_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
 # Optional: add a NewsAPI.org key to enable third-party news coverage.
@@ -29,7 +22,7 @@ export SIGNAL_INGEST_TOKEN="$(python3 -c 'import secrets; print(secrets.token_ur
 python3 push_server.py
 ```
 
-Open `http://localhost:8000` on the same computer for development. Keep the server running; press **Control+C** to stop it. Python 3.10+ and the package in `requirements.txt` are needed. Create the VAPID key pair once per deployment; the same private key must remain in use so existing device subscriptions continue to work.
+Open `http://localhost:8000` on the same computer for development. Keep the server running; press **Control+C** to stop it. Python 3.10+ and the package in `requirements.txt` are needed. Keep the same VAPID private key in the backend environment so existing device subscriptions continue to work.
 
 ## Deploy the site to Netlify and push backend separately
 
@@ -38,8 +31,11 @@ Netlify can host the static website, but it does not run this long-lived Python 
 1. Deploy the project’s static files to Netlify. The publish directory should be the project root (where `index.html` is). Netlify provides the site’s HTTPS URL, such as `https://your-site.netlify.app`.
 2. Deploy `push_server.py` from the same project to a Python host that supports a persistent disk, such as Render. Use `pip install -r requirements.txt` as the build command and `python push_server.py` as the start command.
 3. Give the backend a persistent disk and set `PUSH_DATABASE` to a file path on that disk, for example `/var/data/signal-desk-push.sqlite3`.
-4. Configure backend environment variables: `VAPID_PRIVATE_KEY` (path to a secret file), `VAPID_SUBJECT` (`mailto:you@example.com`), `SIGNAL_INGEST_TOKEN` (a long random secret), and `PUSH_ALLOWED_ORIGINS` set to the exact Netlify origin, for example `https://your-site.netlify.app`. Optionally set `NEWS_API_KEY` to enable third-party news coverage. If you use a custom domain, include its exact HTTPS origin too, comma-separated. Render supplies `PORT` automatically.
-5. Add `private_key.pem` to the backend host’s secret-file storage at the path used by `VAPID_PRIVATE_KEY`. Never upload it to Netlify or commit it to Git.
+4. Configure backend environment variables in Render: `VAPID_PRIVATE_KEY` (the PEM-formatted private key value; mark it secret), `VAPID_SUBJECT` (`mailto:you@example.com`), `SIGNAL_INGEST_TOKEN` (a long random secret), and `PUSH_ALLOWED_ORIGINS` set to the exact Netlify origin, for example `https://your-site.netlify.app`. Optionally set `NEWS_API_KEY` to enable third-party news coverage. If you use a custom domain, include its exact HTTPS origin too, comma-separated. Render supplies `PORT` automatically. Do not set `VAPID_PUBLIC_KEY`; the backend derives it from the private key.
+5. Keep the private key only in the backend host’s environment. Never upload it to Netlify or commit it to Git. GitHub Actions secrets are not automatically available to a Render service.
+
+The previous PEM files are present in Git history. Treat the old private key as exposed: run `vapid --gen` from a private directory outside the repository, then set the new private key’s PEM contents in Render. The public key is derived by the backend. Devices using the old key may need to re-enable push notifications.
+
 6. Copy the backend HTTPS origin, for example `https://your-push-service.onrender.com`. In `index.html`, change `<meta name="push-api-base" content="">` to `<meta name="push-api-base" content="https://your-push-service.onrender.com">`. Replace the example with your actual backend URL. This URL is public configuration, not a secret.
 7. Redeploy the static site to Netlify. Keep the VAPID key, ingest token, and database only on the backend host. Ensure the host’s disk is persistent and the service is not configured to scale to multiple instances sharing one SQLite database.
 8. Open the Netlify HTTPS URL on your phone and install Signal Desk. Android users can use the install prompt or Chrome menu. On iPhone/iPad, use Safari’s **Share → Add to Home Screen → Add**.
